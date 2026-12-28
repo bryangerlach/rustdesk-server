@@ -1,0 +1,13 @@
+# The Linux builds vendor OpenSSL so the resulting musl binaries are static.
+# Ensure the build tools needed by openssl-src are present in each cross image.
+[target.x86_64-unknown-linux-musl]
+pre-build = ["apt-get update && apt-get install -y --no-install-recommends perl make"]
+
+[target.aarch64-unknown-linux-musl]
+pre-build = ["apt-get update && apt-get install -y --no-install-recommends perl make"]
+
+[target.armv7-unknown-linux-musleabihf]
+pre-build = ["apt-get update && apt-get install -y --no-install-recommends perl make"]
+
+[target.i686-unknown-linux-musl]
+pre-build = ["apt-get update && apt-get install -y --no-install-recommends perl make"]

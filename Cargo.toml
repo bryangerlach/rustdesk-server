@@ -61,8 +61,12 @@ reqwest = { version = "0.12", features = ["blocking", "socks", "json", "native-t
 [target.'cfg(not(any(target_os = "macos", target_os = "windows")))'.dependencies]
 reqwest = { version = "0.12", features = ["blocking", "socks", "json", "rustls-tls", "rustls-tls-native-roots", "gzip"], default-features=false }
 
+[target.'cfg(target_os = "linux")'.dependencies]
+# hbb_common pulls in native-tls/openssl on Linux; build it statically for musl cross builds.
+openssl = { version = "0.10", features = ["vendored"] }
+
 [build-dependencies]
-hbb_common = { path = "libs/hbb_common" }
+chrono = "0.4"
 
 [workspace]
 members = ["libs/hbb_common"]
