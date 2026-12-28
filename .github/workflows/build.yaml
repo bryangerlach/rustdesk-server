@@ -14,6 +14,8 @@ permissions:
 on:
   workflow_dispatch:
   push:
+    branches:
+      - custom
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
       - '[0-9]+.[0-9]+.[0-9]+'
